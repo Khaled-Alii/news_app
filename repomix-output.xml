@@ -1,0 +1,499 @@
+This file is a merged representation of a subset of the codebase, containing specifically included files, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: lib/**, pubspec.yaml
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+lib/
+  core/
+    theme/
+      light_theme.dart
+  feature/
+    onboarding/
+      onboarding_model.dart
+      onboarding_screen.dart
+    splash/
+      splash_screen.dart
+  main.dart
+pubspec.yaml
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="lib/core/theme/light_theme.dart">
+import 'package:flutter/material.dart';
+
+final ThemeData lightTheme = ThemeData(
+  useMaterial3: true,
+  brightness: Brightness.light,
+
+  scaffoldBackgroundColor: Color(0xFFF5F5F5),
+  //
+  // colorScheme: ColorScheme.light(primaryContainer: Color(0xFFFFFFFF)),
+  //
+  // checkboxTheme: CheckboxThemeData(
+  //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+  //   fillColor: WidgetStateProperty.resolveWith<Color>((states) {
+  //     if (states.contains(WidgetState.selected)) {
+  //       return const Color(0xFF15B86C); // Active fill color
+  //     }
+  //     return Colors.transparent; // Unchecked background
+  //   }),
+  //   side: WidgetStateBorderSide.resolveWith((states) {
+  //     if (states.contains(WidgetState.selected)) {
+  //       return const BorderSide(color: Color(0xFF15B86C), width: 2.0);
+  //     }
+  //     return const BorderSide(
+  //       color: Color(0xFFD1DAD6), // Light theme border color
+  //       width: 2.0,
+  //     );
+  //   }),
+  // ),
+  //
+  // listTileTheme: ListTileThemeData(
+  //   titleTextStyle: TextStyle(
+  //     color: const Color(0xFF161F1B),
+  //     fontSize: 16,
+  //     fontWeight: FontWeight.w400,
+  //     decoration: TextDecoration.none,
+  //     decorationColor: const Color(0xFFA0A0A0),
+  //   ),
+  //   subtitleTextStyle: const TextStyle(
+  //     color: Color(0xFF3A4640),
+  //     fontSize: 14,
+  //     fontWeight: FontWeight.w400,
+  //   ),
+  // ),
+  // appBarTheme: AppBarTheme(
+  //   backgroundColor: Color(0xFFF6F7F9),
+  //   foregroundColor: Color(0xFF161F1B),
+  //   titleTextStyle: TextStyle(
+  //     fontSize: 20,
+  //     fontWeight: FontWeight.w400,
+  //     color: Color(0xFF161F1B),
+  //   ),
+  //   centerTitle: true,
+  // ),
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ElevatedButton.styleFrom(
+      backgroundColor: Color(0xFFC53030),
+      foregroundColor: Color(0xFFFFFCFC),
+    ),
+  ),
+  // switchTheme: SwitchThemeData(
+  //   trackColor: WidgetStateProperty.resolveWith((state) {
+  //     if (state.contains(WidgetState.selected)) {
+  //       return Color(0xFF15B86C);
+  //     }
+  //     return Colors.transparent;
+  //   }),
+  //   thumbColor: WidgetStateProperty.resolveWith((state) {
+  //     if (state.contains(WidgetState.selected)) {
+  //       return Color(0xFFFFFCFC);
+  //     }
+  //     return Color(0xFF9E9E9E);
+  //   }),
+  // ),
+  //
+  // cardTheme: CardThemeData(elevation: 5, color: const Color(0xFFFFFFFF)),
+  //
+  // bottomNavigationBarTheme: BottomNavigationBarThemeData(
+  //   backgroundColor: Color(0xFFF6F7F9),
+  //   selectedItemColor: Color(0xFF15B86C),
+  //   unselectedItemColor: Color(0xFF3A4640),
+  //   type: BottomNavigationBarType.fixed,
+  // ),
+  //
+  // //text
+  textTheme: TextTheme(
+    displaySmall: TextStyle(
+      fontWeight: FontWeight.w400,
+      fontSize: 14,
+      color: Color(0xFF161F1B),
+    ),
+    displayMedium: TextStyle(
+      fontWeight: FontWeight.w400,
+      fontSize: 16,
+      color: Color(0xFF6E7191),
+    ),
+    displayLarge: TextStyle(
+      fontWeight: FontWeight.w700,
+      fontSize: 20,
+      color: Color(0xFF4E4B66),
+    ),
+    //   labelMedium: TextStyle(
+    //     fontWeight: FontWeight.w400,
+    //     color: Colors.black,
+    //     fontSize: 16,
+    //   ),
+    //   bodySmall: TextStyle(
+    //     fontSize: 14,
+    //     fontWeight: FontWeight.w400,
+    //     color: const Color(0xFF6A6A6A),
+    //     decoration: TextDecoration.lineThrough,
+    //     decorationColor: const Color(0xFFA0A0A0),
+    //   ),
+    //   bodyMedium: TextStyle(
+    //     fontSize: 14,
+    //     fontWeight: FontWeight.w400,
+    //     color: const Color(0xFF161F1B),
+    //     decoration: TextDecoration.none,
+    //     decorationColor: const Color(0xFFA0A0A0),
+    //   ),
+    //   headlineSmall: TextStyle(
+    //     fontSize: 16,
+    //     fontWeight: FontWeight.w400,
+    //     color: const Color(0xFF161F1B),
+    //     decoration: TextDecoration.none,
+    //     decorationColor: const Color(0xFFA0A0A0),
+    //   ),
+    //   headlineMedium: TextStyle(
+    //     fontSize: 18,
+    //     fontWeight: FontWeight.w400,
+    //     color: const Color(0xFF6A6A6A),
+    //     decoration: TextDecoration.lineThrough,
+    //     decorationColor: const Color(0xFFA0A0A0),
+    //   ),
+    //   labelSmall: TextStyle(
+    //     color: Color(0xFFC6C6C6),
+    //     fontSize: 14,
+    //     fontWeight: FontWeight.w400,
+    //   ),
+    // ),
+    //
+    // //text form
+    // inputDecorationTheme: InputDecorationTheme(
+    //   hintStyle: TextStyle(fontWeight: FontWeight.w400, color: Color(0xFFD1DAD6)),
+    //   filled: true,
+    //   fillColor: Colors.white,
+    //   focusedBorder: OutlineInputBorder(
+    //     borderRadius: BorderRadius.circular(16),
+    //     borderSide: BorderSide(color: Colors.black, width: 0.5),
+    //   ),
+    //   enabledBorder: OutlineInputBorder(
+    //     borderRadius: BorderRadius.circular(16),
+    //     borderSide: BorderSide(color: Colors.black, width: 0.5),
+    //   ),
+    //   border: OutlineInputBorder(
+    //     borderRadius: BorderRadius.circular(16),
+    //     borderSide: BorderSide(color: Colors.black, width: 0.5),
+    //   ),
+    // ),
+    //
+    // progressIndicatorTheme: const ProgressIndicatorThemeData(
+    //   color: Color(0xFF15B86C),
+    //   linearTrackColor: Color(0xFF9E9E9E),
+    //   circularTrackColor: Color(0xFF9E9E9E),
+    // ),
+    // iconTheme: IconThemeData(color: Color(0xFF161F1B)),
+    //
+    // dividerColor: Color(0xFFD1DAD6),
+    //
+    // splashFactory: NoSplash.splashFactory,
+    // popupMenuTheme: PopupMenuThemeData(
+    //   color: Color(0xFFF6F7F9),
+    //   elevation: 2,
+    //   shadowColor: Color(0xFF15B86C),
+    //   shape: RoundedRectangleBorder(
+    //     borderRadius: BorderRadius.circular(16),
+    //     side: BorderSide(color: Color(0xFF15B86C), width: 0.5),
+    //   ),
+    //   textStyle: TextStyle(
+    //     fontSize: 20,
+    //     fontWeight: FontWeight.w400,
+    //     color: Colors.black,
+    //   ),
+  ),
+);
+</file>
+
+<file path="lib/feature/onboarding/onboarding_model.dart">
+final class OnboardingModel {
+  final String path, title, subtitle;
+
+  const OnboardingModel({
+    required this.path,
+    required this.title,
+    required this.subtitle,
+  });
+
+  static const List<OnboardingModel> onboardingData = [
+    OnboardingModel(
+      path: 'assets/images/onboarding1.png',
+      title: 'Trending News ',
+      subtitle: 'Stay in the loop with the biggest breaking stories in a stunning visual slider. Just swipe to explore what’s trending right now!',
+    ),
+    OnboardingModel(
+      path: 'assets/images/onboarding2.png',
+      title: 'Pick What You Love',
+      subtitle: 'No more endless scrolling! Tap into your favorite topics like Tech, Politics, or Sports and get personalized news in seconds',
+    ),
+    OnboardingModel(
+      path: 'assets/images/onboarding3.png',
+      title: 'Save It. Read It Later. Stay Smart.',
+      subtitle: 'Found something interesting? Tap the bookmark and come back to it anytime. Never lose a great read again!',
+    ),
+  ];
+}
+</file>
+
+<file path="lib/feature/onboarding/onboarding_screen.dart">
+import 'package:flutter/material.dart';
+import 'package:news_app/feature/onboarding/onboarding_model.dart';
+
+class OnboardingScreen extends StatelessWidget {
+  OnboardingScreen({super.key});
+
+  final PageController _pageController = PageController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: PageView.builder(
+        controller: _pageController,
+        itemCount: OnboardingModel.onboardingData.length,
+        itemBuilder: (BuildContext context, int index) {
+          final onboard = OnboardingModel.onboardingData[index];
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 16),
+            child: Column(
+              children: [
+                Align(
+                  alignment: AlignmentGeometry.centerRight,
+                  child: TextButton(onPressed: () {}, child: Text('Skip')),
+                ),
+                Image.asset(
+                  onboard.path,
+                  height: 297,
+                  width: 347,
+                ),
+                Text(
+                  onboard.title,
+                  style: Theme.of(context).textTheme.displayLarge,
+                ),
+                Text(
+                  onboard.subtitle,
+                  style: Theme.of(context).textTheme.displayMedium,
+                ),
+                Spacer(),
+                ElevatedButton(
+                  onPressed: () {
+                    _pageController.nextPage(
+                      duration: Duration(microseconds: 300),
+                      curve: Curves.easeInOutQuad,
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadiusGeometry.circular(0),
+                    ),
+                    fixedSize: Size(double.infinity, 48),
+                  ),
+                  child: Text('Next'),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/feature/splash/splash_screen.dart">
+import 'package:flutter/material.dart';
+import 'package:news_app/feature/onboarding/onboarding_screen.dart';
+
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  Future<void> transition() async {
+    await Duration(seconds: 3);
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => OnboardingScreen(),
+      ),
+    );
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    transition();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Image.asset(
+        'assets/images/splash.png',
+        width: double.infinity,
+        fit: BoxFit.cover,
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/main.dart">
+import 'package:flutter/material.dart';
+import 'package:news_app/feature/splash/splash_screen.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: ThemeData(
+        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+      ),
+      home: const SplashScreen(),
+    );
+  }
+}
+</file>
+
+<file path="pubspec.yaml">
+name: news_app
+description: "News App(testing API)."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.5
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^6.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+   - assets/images/
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
+</file>
+
+</files>
