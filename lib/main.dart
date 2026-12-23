@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:news_app/core/datasource/local_data/storage_manager.dart';
 import 'package:news_app/core/theme/light_theme.dart';
 import 'package:news_app/feature/auth/login_screen.dart';
+import 'package:news_app/feature/main/main_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: lightTheme,
-      home: LoginScreen(),
+      home: MainScreen(),
       debugShowCheckedModeBanner: false,
     );
   }

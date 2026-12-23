@@ -19,7 +19,7 @@ class GetNewsService {
     final dio = ApiService();
     final response = await dio.get(
       endpoint: '/top-headlines',
-      queryParameters: {'to': '2026-12-21', 'from': '2026-12-18', 'q': 'trend'},
+      queryParameters: {'to': '2026-12-23', 'from': '2026-12-18', 'q': 'us'},
     );
     if (response.statusCode == 200) {
       final news = NewsArticleModel.fromJson(response.data);

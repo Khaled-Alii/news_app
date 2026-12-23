@@ -18,10 +18,10 @@ class NewsArticleModel {
 
   factory NewsArticleModel.fromJson(Map<String, dynamic> json) =>
       NewsArticleModel(
-        status: json["status"],
-        totalResults: json["totalResults"],
+        status: json["status"] as String? ?? '',
+        totalResults: json["totalResults"] as int? ?? 0,
         articles: List<Article>.from(
-          json["articles"].map((x) => Article.fromJson(x)),
+          (json["articles"] as List? ?? []).map((x) => Article.fromJson(x)),
         ),
       );
 
@@ -36,21 +36,21 @@ class Article {
   final Source source;
   final String? author;
   final String title;
-  final String description;
+  final String? description;
   final String url;
   final String? urlToImage;
   final DateTime publishedAt;
-  final String content;
+  final String? content;
 
   Article({
     required this.source,
-    required this.author,
+    this.author,
     required this.title,
-    required this.description,
+    this.description,
     required this.url,
-    required this.urlToImage,
+    this.urlToImage,
     required this.publishedAt,
-    required this.content,
+    this.content,
   });
 
   factory Article.fromRawJson(String str) => Article.fromJson(json.decode(str));
@@ -58,14 +58,14 @@ class Article {
   String toRawJson() => json.encode(toJson());
 
   factory Article.fromJson(Map<String, dynamic> json) => Article(
-    source: Source.fromJson(json["source"]),
-    author: json["author"],
-    title: json["title"],
-    description: json["description"],
-    url: json["url"],
-    urlToImage: json["urlToImage"],
-    publishedAt: DateTime.parse(json["publishedAt"]),
-    content: json["content"],
+    source: Source.fromJson(json["source"] as Map<String, dynamic>),
+    author: json["author"] as String?,
+    title: json["title"] as String? ?? '',
+    description: json["description"] as String?,
+    url: json["url"] as String? ?? '',
+    urlToImage: json["urlToImage"] as String?,
+    publishedAt: DateTime.parse(json["publishedAt"] as String),
+    content: json["content"] as String?,
   );
 
   Map<String, dynamic> toJson() => {
@@ -78,6 +78,7 @@ class Article {
     "publishedAt": publishedAt.toIso8601String(),
     "content": content,
   };
+
   String get sourceLogoUrl {
     final uri = Uri.tryParse(url);
     final domain = uri?.host.replaceFirst('www.', '') ?? '';
@@ -89,15 +90,16 @@ class Source {
   final String? id;
   final String name;
 
-  Source({required this.id, required this.name});
+  Source({this.id, required this.name});
 
   factory Source.fromRawJson(String str) => Source.fromJson(json.decode(str));
 
   String toRawJson() => json.encode(toJson());
 
-  factory Source.fromJson(Map<String, dynamic> json) =>
-      Source(id: json["id"], name: json["name"]);
+  factory Source.fromJson(Map<String, dynamic> json) => Source(
+    id: json["id"] as String?,
+    name: json["name"] as String? ?? 'Unknown',
+  );
 
   Map<String, dynamic> toJson() => {"id": id, "name": name};
-
 }
