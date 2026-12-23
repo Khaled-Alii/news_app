@@ -7,11 +7,11 @@ class CustomElevatedButtonWidget extends StatelessWidget {
     required this.onPressed,
   });
   final String labelText;
-  final Function onPressed;
+  final VoidCallback? onPressed;
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      onPressed: () => onPressed,
+      onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         fixedSize: Size(double.maxFinite, 48),
