@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/core/model/news_article_model.dart';
+import 'package:news_app/core/utils/date_formatter.dart';
 import 'package:news_app/core/widgets/custom_image_network_widget.dart';
 
 class ListTileArticleWidget extends StatelessWidget {
@@ -35,11 +36,28 @@ class ListTileArticleWidget extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           Expanded(
-            child: Text(
-              article.source.name,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 1,
-              style: const TextStyle(fontWeight: FontWeight.w400, fontSize: 15),
+            child: Row(
+              children: [
+                Flexible(
+                  child: Text(
+                    article.source.name,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    style: const TextStyle(fontWeight: FontWeight.w400, fontSize: 15),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  DateFormatter.timeAgo(
+                    article.publishedAt,
+                  ),
+                  style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black
+                  ),
+                )
+              ],
             ),
           ),
           IconButton(

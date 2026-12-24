@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/core/enum/request_status_enum.dart';
 import 'package:news_app/core/model/news_article_model.dart';
+import 'package:news_app/core/utils/date_formatter.dart';
+import 'package:news_app/core/widgets/custom_elevated_button_widget.dart';
 import 'package:news_app/core/widgets/custom_image_network_widget.dart';
 import 'package:news_app/feature/home/home_controller.dart';
 import 'package:provider/provider.dart';
@@ -60,6 +62,16 @@ class TrendingNewsComponent extends StatelessWidget {
                   child: Consumer<HomeController>(
                     builder: (BuildContext context, controller, Widget? child) {
                       switch (controller.trendingArticleState) {
+                        case null:
+                          return Center(
+                            child: CustomElevatedButtonWidget(
+                              labelText: 'Fetch Data',
+                              onPressed: () async {
+                                await controller.loadTrendingNews();
+                              },
+                            ),
+                          );
+
                         case RequestStatusEnum.loading:
                           return const Center(
                             child: CircularProgressIndicator(
@@ -68,8 +80,29 @@ class TrendingNewsComponent extends StatelessWidget {
                           );
                         case RequestStatusEnum.failed:
                           return Center(
-                            child: Text(
-                              controller.error ?? 'Failed to fetch data',
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    controller.errorTrendingArticles ??
+                                        'Failed to fetch data',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      color: Colors.white,
+                                    ),
+                                    maxLines: 4,
+                                  ),
+                                ),
+                                IconButton(
+                                  onPressed: () async {
+                                    await controller.loadTrendingNews();
+                                  },
+                                  icon: Icon(
+                                    Icons.refresh_rounded,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
                             ),
                           );
 
@@ -107,17 +140,19 @@ class TrendingNewsComponent extends StatelessWidget {
                                         ),
 
                                         // تدرج أسود عشان الكلام يبان واضح فوق الصورة
-                                        Container(
-                                          decoration: BoxDecoration(
-                                            gradient: LinearGradient(
-                                              begin: Alignment.topCenter,
-                                              end: Alignment.bottomCenter,
-                                              colors: [
-                                                Colors.transparent,
-                                                Colors.black.withValues(
-                                                  alpha: 0.8,
-                                                ),
-                                              ],
+                                        Positioned.fill(
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              gradient: LinearGradient(
+                                                begin: Alignment.topCenter,
+                                                end: Alignment.bottomCenter,
+                                                colors: [
+                                                  Colors.transparent,
+                                                  Colors.black.withValues(
+                                                    alpha: 0.8,
+                                                  ),
+                                                ],
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -173,6 +208,16 @@ class TrendingNewsComponent extends StatelessWidget {
                                                         color: Colors.white70,
                                                         fontSize: 12,
                                                       ),
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    DateFormatter.timeAgo(
+                                                      article.publishedAt,
+                                                    ),
+                                                    style: TextStyle(
+                                                      fontSize: 12,
+                                                      fontWeight: FontWeight.w400,
+                                                      color: Color(0XFFFFFCFC)
                                                     ),
                                                   ),
                                                 ],

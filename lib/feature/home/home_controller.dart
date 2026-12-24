@@ -11,19 +11,20 @@ class HomeController extends ChangeNotifier {
 
   List<Article> get trendingArticles => _trendingArticles;
   List<Article> get headlineArticles => _headlineArticles;
-  String? error;
+  String? errorTrendingArticles;
+  String? errorHeadlineArticles;
 
   bool _isDisposed = false;
 
-  RequestStatusEnum trendingArticleState = RequestStatusEnum.loading;
-  RequestStatusEnum headlineArticleState = RequestStatusEnum.loading;
+  RequestStatusEnum? trendingArticleState;
+  RequestStatusEnum? headlineArticleState;
 
   void _safeNotify() {
     if (!_isDisposed) notifyListeners();
   }
 
   Future<void> loadTrendingNews() async {
-    // if (trendingArticleState == RequestStatusEnum.loading) return;
+    if (trendingArticleState == RequestStatusEnum.loading) return;
 
     try {
       trendingArticleState = RequestStatusEnum.loading;
@@ -34,7 +35,7 @@ class HomeController extends ChangeNotifier {
       trendingArticleState = RequestStatusEnum.success;
     } catch (e) {
       debugPrint('Error loading trending news: $e');
-      error = 'Error loading trending news: $e';
+      errorTrendingArticles = 'Error loading trending news: $e';
       trendingArticleState = RequestStatusEnum.failed;
     } finally {
       _safeNotify();
@@ -42,7 +43,7 @@ class HomeController extends ChangeNotifier {
   }
 
   Future<void> loadHeadlineNews() async {
-    // if (headlineArticleState == RequestStatusEnum.loading) return;
+    if (headlineArticleState == RequestStatusEnum.loading) return;
 
     try {
       headlineArticleState = RequestStatusEnum.loading;
@@ -54,7 +55,7 @@ class HomeController extends ChangeNotifier {
     } catch (e, s) {
       headlineArticleState = RequestStatusEnum.failed;
       debugPrint('Error loading headline news: $e\n$s');
-      error = 'Error loading headline news: $e';
+      errorHeadlineArticles = 'Error loading headline news: $e';
     } finally {
       _safeNotify();
     }
