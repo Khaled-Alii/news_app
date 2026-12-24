@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:news_app/core/model/news_article_model.dart';
 import 'package:news_app/core/service/get_news_service.dart';
 import 'package:news_app/core/widgets/custom_elevated_button_widget.dart';
-import 'package:news_app/feature/home/component/list_tile_article_widget.dart';
+import 'package:news_app/feature/home/component/list_tile_article_component.dart';
 import 'package:news_app/feature/home/component/trending_news_component.dart';
+import 'package:news_app/feature/home/component/view_all_component.dart';
 import 'package:news_app/feature/home/home_controller.dart';
 import 'package:provider/provider.dart';
 
@@ -20,6 +21,9 @@ class HomeScreen extends StatelessWidget {
         body: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(child: TrendingNewsComponent()),
+            SliverToBoxAdapter(
+              child: ViewAllComponent.blackText(onPressed: () {}, title: 'Categories'),
+            ),
             Consumer<HomeController>(
               builder: (BuildContext context, controller, Widget? child) {
                 switch (controller.headlineArticleState) {

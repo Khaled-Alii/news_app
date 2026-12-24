@@ -4,6 +4,7 @@ import 'package:news_app/core/model/news_article_model.dart';
 import 'package:news_app/core/utils/date_formatter.dart';
 import 'package:news_app/core/widgets/custom_elevated_button_widget.dart';
 import 'package:news_app/core/widgets/custom_image_network_widget.dart';
+import 'package:news_app/feature/home/component/view_all_component.dart';
 import 'package:news_app/feature/home/home_controller.dart';
 import 'package:provider/provider.dart';
 
@@ -30,31 +31,8 @@ class TrendingNewsComponent extends StatelessWidget {
               children: [
                 Image.asset('assets/images/Vector (1).png', height: 17),
                 SizedBox(height: 15.5),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Trending News',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        'View all',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          decoration: TextDecoration.underline,
-                          decorationColor: Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
+                ViewAllComponent(
+                  onPressed: () {}, title: 'Trending News',
                 ),
                 SizedBox(height: 12),
                 SizedBox(
@@ -216,8 +194,9 @@ class TrendingNewsComponent extends StatelessWidget {
                                                     ),
                                                     style: TextStyle(
                                                       fontSize: 12,
-                                                      fontWeight: FontWeight.w400,
-                                                      color: Color(0XFFFFFCFC)
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: Color(0XFFFFFCFC),
                                                     ),
                                                   ),
                                                 ],
